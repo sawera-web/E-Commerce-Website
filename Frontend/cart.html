@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Your Cart | SB Handmade</title>
+
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+<body>
+
+<header class="topbar">
+    <a class="brand" href="index.html">
+        <span>🧶</span>
+        <span>
+            <b>SB Handmade</b>
+            <small>Small Hands ♡ Big Creations</small>
+        </span>
+    </a>
+
+    <nav class="nav">
+        <a href="index.html">Home</a>
+        <a href="shop.html">Shop</a>
+    </nav>
+
+    <div class="nav-icons">
+        <a href="wishlist.html">
+            <i class="fa-regular fa-heart"></i>
+            <span class="count" id="wishCount">0</span>
+        </a>
+
+        <a href="cart.html">
+            <i class="fa-solid fa-cart-shopping"></i>
+            <span class="count" id="cartCount">0</span>
+        </a>
+    </div>
+</header>
+
+<main class="page-wrap">
+
+    <div class="page-title">
+        <h1>Your Cart ♡</h1>
+        <p>Your handmade favourites are waiting</p>
+    </div>
+
+    <div class="cart-layout">
+
+        <section class="panel">
+            <h2>Your Products</h2>
+
+            <div id="cartItems"></div>
+
+            <p style="margin-top:20px">
+                <a href="shop.html" class="btn-outline">
+                    ← Continue Shopping
+                </a>
+            </p>
+        </section>
+
+        <aside class="panel">
+
+            <h2>Order Summary</h2>
+
+            <div class="summary-line">
+                <span>Subtotal</span>
+                <span id="subtotal">Rs. 0</span>
+            </div>
+
+            <div class="summary-line">
+                <span>Shipping</span>
+                <span id="shipping">Rs. 0</span>
+            </div>
+
+            <div class="summary-line summary-total">
+                <span>Total</span>
+                <span id="total">Rs. 0</span>
+            </div>
+
+            <button
+                type="button"
+                class="btn full-btn"
+                id="checkoutBtn"
+                onclick="checkoutOrder()">
+                Proceed to Checkout →
+            </button>
+
+            <p style="margin-top:12px;font-size:12px;color:#76666a">
+                Your order details will be submitted to SB Handmade.
+            </p>
+
+            <p id="checkoutMessage"
+               role="status"
+               style="margin-top:10px;font-size:13px">
+            </p>
+
+        </aside>
+
+    </div>
+</main>
+
+<footer>
+    <p>♡ SB Handmade — Handmade with Love ♡</p>
+</footer>
+
+<script src="app.js"></script>
+
+<script>
+async function checkoutOrder() {
+    const checkoutBtn = document.getElementById("checkoutBtn");
+    const message = document.getElementById("checkoutMessage");
+
+    try {
+        const cart = JSON.parse(localStorage.getItem("sbCart")) || [];
+
+        if (cart.length === 0) {
+            message.textContent = "Your cart is empty!";
+            return;
+        }
+
+        const customerName = prompt("Enter your full name:");
+        if (!customerName || !customerName.trim()) return;
+
+        const email = prompt("Enter your email address:");
+        if (!email || !email.trim()) return;
+
+        const phone = prompt("Enter your phone number:");
+        if (!phone || !phone.trim()) return;
+
+        const address = prompt("Enter your complete delivery address:");
+        if (!address || !address.trim()) return;
+
+        const items = cart.map(item => ({
+            productId: Number(item.id),
+            quantity: Number(item.quantity)
+        }));
+
+        checkoutBtn.disabled = true;
+        checkoutBtn.textContent = "Placing Order...";
+        message.textContent = "";
+
+        const response = await fetch("http://localhost:5500/api/orders", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                customerName: customerName.trim(),
+                email: email.trim(),
+                phone: phone.trim(),
+                address: address.trim(),
+                items: items
+            })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok || !data.success) {
+            throw new Error(data.message || "Unable to place your order.");
+        }
+
+        localStorage.removeItem("sbCart");
+
+        if (typeof renderCart === "function") {
+            renderCart();
+        }
+
+        if (typeof updateCounts === "function") {
+            updateCounts();
+        }
+
+        message.textContent =
+            "Order placed successfully! Order ID: " + data.orderId;
+
+        alert("Thank you! Your order has been placed successfully.");
+
+    } catch (error) {
+        message.textContent =
+            error.message === "Failed to fetch"
+            ? "Backend se connection nahi ho raha. Backend server check karein."
+            : error.message;
+
+    } finally {
+        checkoutBtn.disabled = false;
+        checkoutBtn.textContent = "Proceed to Checkout →";
+    }
+}
+</script>
+
+</body>
+</html>
+```

@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SB Handmade | Small Hands, Big Creations</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+<body>
+    <!-- Navbar -->
+    <header class="topbar">
+
+        <a class="brand" href="index.html">
+            <span class="brand-mark">🧶</span>
+
+            <span>
+                <b>SB Handmade</b>
+                <small>Small Hands ♡ Big Creations</small>
+            </span>
+        </a>
+
+        <button class="menu-toggle" aria-label="Open menu">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+
+        <nav class="nav">
+            <a class="active" href="index.html">Home</a>
+            <a href="shop.html">Shop</a>
+            <a href="#about">About</a>
+            <a href="#contact">Contact</a>
+        </nav>
+
+        <div class="nav-icons">
+
+            <button aria-label="Search" onclick="location.href='shop.html'">
+                <i class="fa-solid fa-magnifying-glass"></i>
+            </button>
+
+            <a href="wishlist.html" aria-label="Wishlist">
+                <i class="fa-regular fa-heart"></i>
+                <span class="count" id="wishCount">0</span>
+            </a>
+
+            <a href="cart.html" aria-label="Cart">
+                <i class="fa-solid fa-cart-shopping"></i>
+                <span class="count" id="cartCount">0</span>
+            </a>
+
+            <a href="login.html" aria-label="Profile">
+                <i class="fa-regular fa-user"></i>
+            </a>
+
+        </div>
+    </header>
+
+
+    <main class="page-wrap">
+
+        <!-- Hero Section -->
+        <section class="hero">
+
+            <div class="hero-copy">
+
+                <p class="eyebrow">Welcome to ♡</p>
+
+                <h1>SB Handmade</h1>
+
+                <h3>
+                    Small Hands <span>♡</span> Big Creations
+                </h3>
+
+                <p>
+                    Unique handmade items for your home,
+                    <br>
+                    your loved ones and your special moments.
+                </p>
+
+                <a class="btn" href="shop.html">
+                    Shop Now
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+
+                <span class="doodle doodle-one">♡</span>
+
+            </div>
+
+            <div class="hero-photo">
+                <img
+                    src="/Frontend/image/img1.jfif"
+                    alt="Handmade crochet crafts"
+                >
+            </div>
+
+            <span class="sprig">❧</span>
+
+        </section>
+
+
+        <!-- Benefits Section -->
+        <section class="benefits">
+
+            <div>
+                <span><i class="fa-regular fa-heart"></i></span>
+                <p>Handmade<br>with Love</p>
+            </div>
+
+            <div>
+                <span><i class="fa-regular fa-star"></i></span>
+                <p>Premium<br>Quality</p>
+            </div>
+
+            <div>
+                <span><i class="fa-solid fa-truck-fast"></i></span>
+                <p>Fast &amp; Safe<br>Delivery</p>
+            </div>
+
+            <div>
+                <span><i class="fa-solid fa-rotate-left"></i></span>
+                <p>Easy<br>Returns</p>
+            </div>
+
+        </section>
+
+
+        <!-- Featured Products -->
+        <section class="section" id="featured">
+
+            <div class="section-heading">
+                <h2>Featured Products <span>♡</span></h2>
+
+                <a href="shop.html">
+                    View All
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+            </div>
+
+            <div class="product-grid" id="featuredProducts">
+                <!-- Products JavaScript se show honge -->
+            </div>
+
+        </section>
+
+
+        <!-- About Section -->
+        <section class="story" id="about">
+
+            <div>
+                <p class="eyebrow">Made with care ♡</p>
+
+                <h2>
+                    Little stitches,
+                    <br>
+                    <em>lots of love.</em>
+                </h2>
+
+                <p>
+                    Every SB Handmade piece is created slowly,
+                    carefully, and with love. Find a little
+                    something special for yourself or someone
+                    you love.
+                </p>
+
+                <a class="btn" href="shop.html">
+                    Explore Collection
+                </a>
+            </div>
+
+            <div class="story-art">
+                🌷<br>
+                🧶<br>
+                ♡
+            </div>
+
+        </section>
+
+
+        <!-- Contact Section -->
+        
+<!-- Contact Section -->
+<section class="contact-strip" id="contact">
+
+    <div>
+        <h2>Have something special in mind?</h2>
+
+        <p>
+            We'd love to make something lovely for you.
+        </p>
+    </div>
+
+    <a class="btn" href="contact.html">
+        Contact Us
+        <i class="fa-regular fa-paper-plane"></i>
+    </a>
+
+</section>
+
+    </main>
+
+
+    <!-- Footer -->
+    <footer>
+
+        <a class="brand" href="index.html">
+            <span>🧶</span>
+
+            <span>
+                <b>SB Handmade</b>
+                <small>Handmade with Love</small>
+            </span>
+        </a>
+
+        <p>Because every handmade product has a story... ♡</p>
+
+        <small>© 2026 SB Handmade. All rights reserved.</small>
+
+    </footer>
+
+
+    <script src="app.js"></script>
+
+</body>
+</html>

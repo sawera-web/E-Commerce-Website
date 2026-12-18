@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | SB Handmade</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Caveat:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+        .contact-container {
+            max-width: 1000px;
+            margin: 35px auto;
+            padding: 20px;
+        }
+
+        .contact-heading {
+            text-align: center;
+            padding: 35px 15px;
+            background: linear-gradient(120deg, #fbe0dc, #fff5ef);
+            border-radius: 15px;
+            margin-bottom: 25px;
+        }
+
+        .contact-heading h1 {
+            font-family: "Caveat", cursive;
+            font-size: 48px;
+            color: #7c1f35;
+        }
+
+        .contact-heading p {
+            color: #79676c;
+            margin-top: 8px;
+        }
+
+        .contact-content {
+            display: grid;
+            grid-template-columns: 1fr 1.3fr;
+            gap: 22px;
+        }
+
+        .contact-info,
+        .contact-form {
+            background: #fffaf8;
+            border: 1px solid #efd8d6;
+            border-radius: 14px;
+            padding: 25px;
+        }
+
+        .contact-info h2,
+        .contact-form h2 {
+            font-family: "Caveat", cursive;
+            color: #7c1f35;
+            font-size: 30px;
+            margin-bottom: 18px;
+        }
+
+        .contact-info p {
+            margin: 17px 0;
+            line-height: 1.7;
+            color: #57464b;
+            overflow-wrap: anywhere;
+        }
+
+        .contact-info i {
+            color: #df5577;
+            width: 25px;
+        }
+
+        .contact-form label {
+            display: block;
+            margin: 13px 0 6px;
+            font-weight: 600;
+            font-size: 13px;
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #efd8d6;
+            border-radius: 8px;
+            background: white;
+            outline-color: #df5577;
+            font: inherit;
+        }
+
+        .contact-form textarea {
+            min-height: 130px;
+            resize: vertical;
+        }
+
+        .contact-form button {
+            margin-top: 18px;
+            width: 100%;
+            border: none;
+            border-radius: 25px;
+            padding: 13px;
+            background: #df5577;
+            color: white;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .contact-form button:hover {
+            background: #7c1f35;
+        }
+
+        .contact-form button:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+        }
+
+        #formMessage {
+            margin-top: 12px;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        @media(max-width: 650px) {
+            .contact-content {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-heading h1 {
+                font-size: 38px;
+            }
+
+            .contact-container {
+                padding: 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="topbar">
+    <a class="brand" href="index.html">
+        <span class="logo-yarn">♡</span>
+        <span>
+            <b>SB Handmade</b>
+            <small>Small Hands ♡ Big Creations</small>
+        </span>
+    </a>
+
+    <nav class="nav">
+        <a href="index.html">Home</a>
+        <a href="shop.html">Shop</a>
+        <a href="index.html#about">About</a>
+        <a class="active" href="contact.html">Contact</a>
+    </nav>
+
+    <div class="nav-icons">
+        <a href="wishlist.html" aria-label="Wishlist">
+            <i class="fa-regular fa-heart"></i>
+            <span class="count" id="wishCount">0</span>
+        </a>
+
+        <a href="cart.html" aria-label="Cart">
+            <i class="fa-solid fa-cart-shopping"></i>
+            <span class="count" id="cartCount">0</span>
+        </a>
+
+        <a href="login.html" aria-label="Login">
+            <i class="fa-regular fa-user"></i>
+        </a>
+    </div>
+</header>
+
+<main class="contact-container">
+
+    <section class="contact-heading">
+        <h1>Get in Touch ♡</h1>
+        <p>We would love to hear from you!</p>
+        <p>Have a question about our handmade creations? Send us a message.</p>
+    </section>
+
+    <section class="contact-content">
+
+        <div class="contact-info">
+            <h2>Let's Talk ♡</h2>
+
+            <p>
+                Every handmade creation is made with love.
+                Contact us for product details, custom orders
+                or any questions.
+            </p>
+
+            <p>
+                <i class="fa-solid fa-envelope"></i>
+                Email: sbhandmade@example.com
+            </p>
+
+            <p>
+                <i class="fa-solid fa-heart"></i>
+                Handmade with love, just for you.
+            </p>
+
+            <p>
+                <i class="fa-solid fa-clock"></i>
+                Response time: 1–2 business days
+            </p>
+        </div>
+
+        <div class="contact-form">
+            <h2>Send Us a Message</h2>
+
+            <form id="contactForm">
+
+                <label for="name">Your Name</label>
+                <input
+                    type="text"
+                    id="name"
+                    name="name"
+                    placeholder="Enter your name"
+                    maxlength="100"
+                    required
+                >
+
+                <label for="email">Your Email</label>
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    placeholder="Enter your email"
+                    maxlength="160"
+                    required
+                >
+
+                <label for="subject">Subject</label>
+                <input
+                    type="text"
+                    id="subject"
+                    name="subject"
+                    placeholder="What is your message about?"
+                    maxlength="150"
+                    required
+                >
+
+                <label for="message">Your Message</label>
+                <textarea
+                    id="message"
+                    name="message"
+                    placeholder="Write your message here..."
+                    maxlength="3000"
+                    required
+                ></textarea>
+
+                <button type="submit" id="sendButton">
+                    <i class="fa-regular fa-paper-plane"></i>
+                    Send Message
+                </button>
+
+                <p id="formMessage" role="status" aria-live="polite"></p>
+
+            </form>
+        </div>
+
+    </section>
+</main>
+
+<footer>
+    <a class="brand" href="index.html">
+        <span class="logo-yarn">♡</span>
+        <span>
+            <b>SB Handmade</b>
+            <small>Handmade with Love</small>
+        </span>
+    </a>
+
+    <p>© 2026 SB Handmade. All rights reserved. ♡</p>
+
+    <div class="socials">
+        <a href="#" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+        <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+        <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+    </div>
+</footer>
+
+<script src="app.js"></script>
+
+<script>
+    const contactForm = document.getElementById("contactForm");
+    const formMessage = document.getElementById("formMessage");
+    const sendButton = document.getElementById("sendButton");
+
+    contactForm.addEventListener("submit", async function (event) {
+        event.preventDefault();
+
+        const name = document.getElementById("name").value.trim();
+        const email = document.getElementById("email").value.trim();
+        const subject = document.getElementById("subject").value.trim();
+        const message = document.getElementById("message").value.trim();
+
+        if (!name || !email || !subject || !message) {
+            formMessage.textContent = "Please fill in all fields.";
+            formMessage.style.color = "#c62828";
+            return;
+        }
+
+        sendButton.disabled = true;
+        sendButton.innerHTML =
+            '<i class="fa-solid fa-spinner fa-spin"></i> Sending...';
+
+        formMessage.textContent = "Sending your message...";
+        formMessage.style.color = "#7c1f35";
+
+        try {
+            const response = await fetch(
+                "http://localhost:5500/api/contact",
+                {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        name,
+                        email,
+                        subject,
+                        message
+                    })
+                }
+            );
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error(
+                    data.message || "Unable to send your message."
+                );
+            }
+
+            formMessage.textContent =
+                data.message || "Thank you! Your message has been saved.";
+
+            formMessage.style.color = "green";
+            contactForm.reset();
+
+        } catch (error) {
+            console.error("Contact form error:", error);
+
+            formMessage.textContent =
+                "Message send nahi hua. Backend aur MongoDB connection check karein.";
+
+            formMessage.style.color = "#c62828";
+
+        } finally {
+            sendButton.disabled = false;
+            sendButton.innerHTML =
+                '<i class="fa-regular fa-paper-plane"></i> Send Message';
+        }
+    });
+</script>
+
+</body>
+</html>

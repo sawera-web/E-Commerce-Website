@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Create Account | SB Handmade</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+<a class="brand" href="index.html">
+    <span>🧶</span>
+    <span><b>SB Handmade</b>
+        <small>Small Hands ♡ Big Creations</small></span>
+    </a>
+<nav class="nav">
+    <a href="index.html">Home</a>
+    <a href="shop.html">Shop</a></nav>
+</header>
+<main class="page-wrap form-page">
+<section class="form-welcome">
+<div class="big-icon">🌷</div>
+<h2>Join SB Handmade</h2>
+<p>Create your account and discover handmade happiness ♡</p>
+</section>
+<section class="form-card">
+<h2>Create Account</h2>
+<form id="signupForm">
+<div class="form-group"><label for="signupName">Full Name</label><input id="signupName" required placeholder="Your full name"></div>
+<div class="form-group"><label for="signupEmail">Email Address</label><input id="signupEmail" type="email" required placeholder="Your email"></div>
+<div class="form-group"><label for="signupPassword">Password</label><input id="signupPassword" type="password" minlength="6" required placeholder="At least 6 characters"></div>
+<button class="btn" type="submit">Sign Up</button>
+<p class="form-message" id="signupMessage"></p>
+</form>
+<p class="form-bottom">Already have an account? <a href="login.html">Login</a></p>
+</section>
+</main>
+
+<script>
+const signupForm = document.getElementById("signupForm");
+
+signupForm.addEventListener("submit", async function (e) {
+    e.preventDefault();
+
+    const name = document.getElementById("signupName").value.trim();
+    const email = document.getElementById("signupEmail").value.trim().toLowerCase();
+    const password = document.getElementById("signupPassword").value;
+    const message = document.getElementById("signupMessage");
+    const button = signupForm.querySelector('button[type="submit"]');
+
+    message.textContent = "";
+
+    if (password.length < 8) {
+        message.textContent = "Password must be at least 8 characters.";
+        message.style.color = "#d94f70";
+        return;
+    }
+
+    button.disabled = true;
+    button.textContent = "Creating account...";
+
+    try {
+        const response = await fetch("http://localhost:5500/api/auth/signup", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({ name, email, password })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.message || "Unable to create account.");
+        }
+
+        message.textContent = "Account created successfully! Please login.";
+        message.style.color = "green";
+        signupForm.reset();
+
+    } catch (error) {
+        message.textContent =
+            error.message === "Failed to fetch"
+                ? "Backend se connection nahi ho raha. Server check karein."
+                : error.message;
+
+        message.style.color = "#d94f70";
+    } finally {
+        button.disabled = false;
+        button.textContent = "Sign Up";
+    }
+});
+</script>
+
+</body>
+</html>

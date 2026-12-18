@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shop | SB Handmade</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body>
+<header class="topbar">
+<a class="brand" href="index.html">
+    <span>🧶</span>
+    <span>
+        <b>SB Handmade</b>
+        <small>Small Hands ♡ Big Creations</small>
+    </span>
+</a>
+<button class="menu-toggle">
+    <i class="fa-solid fa-bars"></i>
+</button>
+
+<nav class="nav">
+    <a href="index.html">Home</a>
+
+    <a class="active" href="shop.html">Shop</a>
+
+    <a href="index.html#about">About</a>
+    <a href="index.html#contact">Contact</a></nav>
+<div class="nav-icons">
+
+    <a href="wishlist.html">
+        <i class="fa-regular fa-heart">
+
+    </i>
+        <span class="count" id="wishCount">0</span></a>
+        <a href="cart.html">
+            <i class="fa-solid fa-cart-shopping"></i>
+            <span class="count" id="cartCount">0</span></a>
+            <a href="login.html">
+                
+                <i class="fa-regular fa-user"></i></a></div>
+</header>
+<main class="page-wrap">
+<section class="page-title">
+    <h1>Shop Our Collection ♡</h1>
+    <p>Handmade with love, just for you</p>
+</section>
+<div class="shop-layout">
+<aside class="filters">
+<h3>Categories</h3>
+<label class="filter-option"><input type="radio" name="category" checked onchange="document.getElementById('categoryFilter').value='All';renderShop()"> All</label>
+<label class="filter-option"><input type="radio" name="category" onchange="document.getElementById('categoryFilter').value='Bags';renderShop()"> Bags</label>
+<label class="filter-option"><input type="radio" name="category" onchange="document.getElementById('categoryFilter').value='Toys';renderShop()"> Toys</label>
+<label class="filter-option"><input type="radio" name="category" onchange="document.getElementById('categoryFilter').value='Keychains';renderShop()"> Keychains</label>
+<label class="filter-option"><input type="radio" name="category" onchange="document.getElementById('categoryFilter').value='Hair Accessories';renderShop()"> Hair Accessories</label>
+<label class="filter-option"><input type="radio" name="category" onchange="document.getElementById('categoryFilter').value='Home Decor';renderShop()"> Home Decor</label>
+
+<select id="categoryFilter" style="display:none">
+    <option>All</option>
+    <option>Bags</option>
+    <option>Toys</option>
+    <option>Keychains</option>
+    <option>Hair Accessories</option>
+    <option>Home Decor</option>
+</select>
+
+<hr style="margin:20px 0;border:0;border-top:1px solid #f0dedb">
+<h3>Price Range</h3>
+<select id="priceFilter">
+<option value="All">All Prices</option>
+<option value="500">Under Rs. 500</option>
+<option value="1000">Under Rs. 1,000</option>
+<option value="1500">Under Rs. 1,500</option>
+</select>
+</aside>
+<section>
+<div class="shop-toolbar">
+<input type="search" id="searchInput" placeholder="Search products...">
+<select id="sortFilter">
+    <option value="default">Default</option>
+    <option value="low">Price: Low to High</option><option value="high">Price: High to Low</option>
+</select>
+</div>
+<div class="product-grid" id="shopProducts"></div>
+</section>
+</div>
+</main>
+<footer><p>♡ SB Handmade — Handmade with Love ♡</p><small>© 2026 SB Handmade. All rights reserved.</small></footer>
+<script src="app.js"></script>
+</body>
+</html>
